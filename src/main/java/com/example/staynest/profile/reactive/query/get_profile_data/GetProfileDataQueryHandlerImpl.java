@@ -2,12 +2,15 @@ package com.example.staynest.profile.reactive.query.get_profile_data;
 
 import com.example.staynest.profile.reactive.command.update_profile_crypto.UpdateProfileCryptoCommandHandler;
 import com.example.staynest.profile.reactive.domain.UserProfile;
+import com.example.staynest.profile.reactive.errorhandling.exceptions.ProfileNotFoundException;
 import com.example.staynest.profile.reactive.validation.Validation;
 import io.github.kritin_puri_git.crypto.facade.CryptoFacade;
+import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
 import java.util.List;
 
+@Service
 public class GetProfileDataQueryHandlerImpl implements GetProfileDataQueryHandler {
 
     private static final String CLASS_NAME = GetProfileDataQueryHandlerImpl.class.getSimpleName();
@@ -43,7 +46,7 @@ public class GetProfileDataQueryHandlerImpl implements GetProfileDataQueryHandle
                         )
                 )
                 .next()
-                .switchIfEmpty(Mono.error(new IllegalStateException("Profile Not Found")))
+                .switchIfEmpty(Mono.error(new ProfileNotFoundException("Profile Not Found while fetching profile data")))
                 .delayUntil(this.commandHandler::handle);
     }
 }

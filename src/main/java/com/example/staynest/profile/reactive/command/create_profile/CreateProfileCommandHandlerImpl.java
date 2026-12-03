@@ -35,7 +35,6 @@ public class CreateProfileCommandHandlerImpl implements CreateProfileCommandHand
 
         HashingResult publicIdHash = cryptoFacade.getHashResult(plainPublicId);
 
-
         UserProfile userProfile = new UserProfile(command.id(), INITIAL_VERSION_VALUE);
 
         userProfile.setPublicId(command.publicId());

@@ -32,7 +32,11 @@ public class SecurityConfig {
         http.authorizeExchange(
                 exchange->
                         exchange.pathMatchers(
-                                        "/v1/profile/search/user"
+                                        "/v1/profile/search/user",
+                                        "/v1/profile/search/names",
+                                        "/v1/profile/search/me",
+                                "/v1/profile/update/name",
+                                        "/v1/profile/verify/internals/userId"
                         ).permitAll()
                                 .anyExchange()
                                 .authenticated()

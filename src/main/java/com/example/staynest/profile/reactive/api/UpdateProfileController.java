@@ -1,8 +1,8 @@
-package com.example.staynest.profile.reactive.presentation;
+package com.example.staynest.profile.reactive.api;
 
 import com.example.staynest.profile.reactive.command.update_name.UpdateNameCommand;
 import com.example.staynest.profile.reactive.command.update_name.UpdateNameCommandHandler;
-import com.example.staynest.profile.reactive.presentation.dto.UpdateNameRequestDto;
+import com.example.staynest.profile.reactive.api.dto.request.UpdateNameRequestDto;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestBody;

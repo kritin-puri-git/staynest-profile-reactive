@@ -7,6 +7,7 @@ import io.github.kritin_puri_git.jwt.model.TokenClaims;
 import io.github.kritin_puri_git.jwt.service.JwtService;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.security.authentication.BadCredentialsException;
 
@@ -43,7 +44,9 @@ public class AccessTokenWebFilter implements WebFilter {
 
             ServerHttpRequest request = exchange.getRequest();
 
-            if(request.getURI().getPath().startsWith("/v1/profile/search/user"))
+            if(request.getURI().getPath().equalsIgnoreCase("/v1/profile/verify/internals/userId")
+                    || request.getMethod().matches(HttpMethod.OPTIONS.name())
+            )
                 return chain.filter(exchange);
 
             String ip = getIp(request);
@@ -58,7 +61,7 @@ public class AccessTokenWebFilter implements WebFilter {
             String publicId = tokenClaims.subject();
 
             if(!tokenClaims.audience().contains(JwtAudience.STAYNEST_PROFILE.name()))
-                throw new BadCredentialsException("Invalid AccessToken");
+                throw new BadCredentialsException("Invalid access");
 
             PublicIdAuthentication authentication = new PublicIdAuthentication(publicId);
 
@@ -75,6 +78,7 @@ public class AccessTokenWebFilter implements WebFilter {
         String authorization = request.getHeaders()
                 .getFirst(HttpHeaders.AUTHORIZATION);
 
+
         Validation.validate(authorization, "authorization", CLASS_NAME);
 
         if (!authorization.startsWith("Bearer ")) {
@@ -86,7 +90,6 @@ public class AccessTokenWebFilter implements WebFilter {
         Validation.validate(accessToken, "accessToken", CLASS_NAME);
 
         return accessToken;
-
     }
 
     private String getIp(

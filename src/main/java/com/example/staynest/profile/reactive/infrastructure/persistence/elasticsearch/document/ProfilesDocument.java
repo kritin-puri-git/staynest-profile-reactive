@@ -18,6 +18,7 @@ public class ProfilesDocument {
     @Field(type = FieldType.Keyword)
     private String publicId;
 
+
     @MultiField(
             mainField = @Field(type = FieldType.Keyword),
             otherFields = @InnerField(

@@ -5,8 +5,10 @@ import com.example.staynest.profile.reactive.infrastructure.persistence.mysql.en
 import com.example.staynest.profile.reactive.infrastructure.persistence.mysql.repository.UsersProfileR2dbcRepository;
 import com.example.staynest.profile.reactive.validation.Validation;
 import org.springframework.dao.OptimisticLockingFailureException;
+import org.springframework.stereotype.Repository;
 import reactor.core.publisher.Mono;
 
+@Repository
 public class UpdateProfileCryptoCommandRepositoryImpl
         implements UpdateProfileCryptoCommandRepository{
 

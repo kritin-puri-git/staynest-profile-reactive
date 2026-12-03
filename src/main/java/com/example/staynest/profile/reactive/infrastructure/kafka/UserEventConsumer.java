@@ -14,7 +14,6 @@ import tools.jackson.databind.ObjectMapper;
 
 import java.util.Base64;
 
-
 @Component
 public class UserEventConsumer {
 
@@ -35,7 +34,6 @@ public class UserEventConsumer {
     private final ObjectMapper objectMapper = new ObjectMapper();
     private final CreateProfileCommandHandler profileCommandHandler;
     private final CreateSearchDocumentCommandHandler searchCommandHandler;
-
 
     public UserEventConsumer(
             CreateProfileCommandHandler profileCommandHandler,

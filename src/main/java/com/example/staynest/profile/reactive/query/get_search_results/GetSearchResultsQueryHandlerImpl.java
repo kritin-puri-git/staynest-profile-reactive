@@ -2,10 +2,10 @@ package com.example.staynest.profile.reactive.query.get_search_results;
 
 import com.example.staynest.profile.reactive.validation.Validation;
 import io.github.kritin_puri_git.crypto.facade.CryptoFacade;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
-@Component
+@Service
 public class GetSearchResultsQueryHandlerImpl implements GetSearchResultsQueryHandler {
 
 

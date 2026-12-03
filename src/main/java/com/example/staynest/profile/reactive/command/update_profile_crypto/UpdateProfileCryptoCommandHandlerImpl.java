@@ -5,11 +5,13 @@ import com.example.staynest.profile.reactive.validation.Validation;
 import io.github.kritin_puri_git.crypto.encryption.model.EncryptionResultMap;
 import io.github.kritin_puri_git.crypto.facade.CryptoFacade;
 import io.github.kritin_puri_git.crypto.hashing.model.HashingResult;
+import org.springframework.stereotype.Service;
 import reactor.core.publisher.Mono;
 
 import java.util.HashMap;
 import java.util.Map;
 
+@Service
 public class UpdateProfileCryptoCommandHandlerImpl
         implements UpdateProfileCryptoCommandHandler {
 

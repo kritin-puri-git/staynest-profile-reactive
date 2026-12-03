@@ -15,5 +15,4 @@ public interface UsersProfileR2dbcRepository extends
     Flux<UsersProfileEntity> findUsersProfileByPublicIdHashIn(List<byte[]> publicIdHashList);
     Mono<UsersProfileEntity> findByPublicIdHashAndVersion(byte[] publicIdHash, long version);
 
-
 }

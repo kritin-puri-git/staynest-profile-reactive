@@ -123,6 +123,13 @@
 		</dependency>
 		<!-- ELASTICSEARCH -->
 
+		<!-- SPRING-DATA-REDIS -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-redis</artifactId>
+		</dependency>
+		<!-- SPRING-DATA-REDIS -->
+
 
 	</dependencies>
 

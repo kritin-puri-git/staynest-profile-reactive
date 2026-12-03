@@ -1,6 +1,7 @@
 package com.example.staynest.profile.reactive.query.get_encryption_data;
 
 import com.example.staynest.profile.reactive.domain.UserProfile;
+import com.example.staynest.profile.reactive.errorhandling.exceptions.ProfileNotFoundException;
 import com.example.staynest.profile.reactive.validation.Validation;
 import io.github.kritin_puri_git.crypto.facade.CryptoFacade;
 import org.springframework.stereotype.Service;
@@ -46,7 +47,7 @@ public class GetEncryptionDataQueryHandlerImpl implements GetEncryptionDataQuery
                             )
                     )
                     .next()
-                    .switchIfEmpty(Mono.error(new IllegalStateException("Profile Not Found")))
+                    .switchIfEmpty(Mono.error(new ProfileNotFoundException("Profile Not Found while fetching encryption data")))
                     ;
         });
 

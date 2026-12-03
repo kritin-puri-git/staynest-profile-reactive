@@ -1,5 +1,6 @@
 package com.example.staynest.profile.reactive.command.update_name;
 
+import com.example.staynest.profile.reactive.errorhandling.exceptions.ProfileNotFoundException;
 import com.example.staynest.profile.reactive.query.get_encryption_data.GetEncryptionDataQueryHandler;
 import io.github.kritin_puri_git.crypto.facade.CryptoFacade;
 import org.springframework.stereotype.Service;
@@ -25,7 +26,7 @@ public class UpdateNameCommandHandlerImpl implements UpdateNameCommandHandler{
     public Mono<Void> handle(UpdateNameCommand command) {
 
         return this.queryHandler.handle(command.publicId())
-                .switchIfEmpty(Mono.error(new IllegalStateException("Profile not found")))
+                .switchIfEmpty(Mono.error(new ProfileNotFoundException("Profile not found while updating name")))
                 .flatMap(userProfile ->{
 
                     userProfile.setName(

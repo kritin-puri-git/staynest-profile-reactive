@@ -1,3 +1,6 @@
+server:
+  port: 9091
+
 spring:
   application:
     name: staynest-profile-reactive
@@ -9,6 +12,7 @@ spring:
       - vault://secret/staynest/dev/hashing?prefix=hashing.
       - vault://secret/staynest/dev/mysql?prefix=mysql.
       - vault://secret/staynest/dev/jwt?prefix=jwt.
+      - vault://secret/staynest/dev/redis?prefix=redis.
 
   cloud:
     vault:
@@ -88,3 +92,18 @@ jwt:
       active-key-id: 1
       key-ids:
         - 1
+
+redis:
+  master:
+    host: ${redis.redis-master-host}
+    port: ${redis.redis-master-port}
+    password: ${redis.redis-master-password}
+
+  replica:
+    host: ${redis.redis-replica-host}
+    port: ${redis.redis-replica-port}
+    password: ${redis.redis-replica-password}
+
+staynest:
+  internal:
+    password: ${INTERNAL_SERVICE_PASSWORD}

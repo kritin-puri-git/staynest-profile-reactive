@@ -14,7 +14,6 @@ public class CreateProfileCommandRepositoryImpl implements CreateProfileCommandR
 
     private static final String CLASS_NAME = CreateProfileCommandRepositoryImpl.class.getSimpleName();
 
-
     private final UsersProfileR2dbcRepository repository;
 
     public CreateProfileCommandRepositoryImpl(
@@ -70,6 +69,5 @@ public class CreateProfileCommandRepositoryImpl implements CreateProfileCommandR
                     return Mono.empty();
                 })
                 .toFuture();
-
     }
 }

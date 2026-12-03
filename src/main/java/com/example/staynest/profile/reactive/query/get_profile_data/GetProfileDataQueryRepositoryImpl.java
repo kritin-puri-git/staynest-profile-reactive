@@ -3,10 +3,12 @@ package com.example.staynest.profile.reactive.query.get_profile_data;
 import com.example.staynest.profile.reactive.domain.UserProfile;
 import com.example.staynest.profile.reactive.infrastructure.persistence.mysql.repository.UsersProfileR2dbcRepository;
 import com.example.staynest.profile.reactive.validation.Validation;
+import org.springframework.stereotype.Repository;
 import reactor.core.publisher.Flux;
 
 import java.util.List;
 
+@Repository
 public class GetProfileDataQueryRepositoryImpl implements GetProfileDataQueryRepository {
 
     private static final String CLASS_NAME =

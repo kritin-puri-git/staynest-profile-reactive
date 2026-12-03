@@ -2,11 +2,11 @@ package com.example.staynest.profile.reactive.command.create_elasticsearch_docum
 
 import com.example.staynest.profile.reactive.domain.SearchProfiles;
 import io.github.kritin_puri_git.crypto.facade.CryptoFacade;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
 import java.util.concurrent.CompletableFuture;
 
-@Component
+@Service
 public class CreateSearchDocumentCommandHandlerImpl implements CreateSearchDocumentCommandHandler{
 
     private final CryptoFacade cryptoFacade;

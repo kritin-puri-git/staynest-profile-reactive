@@ -1,4 +1,4 @@
-package com.example.staynest.profile.reactive.presentation.dto;
+package com.example.staynest.profile.reactive.api.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
